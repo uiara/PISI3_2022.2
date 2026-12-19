@@ -1,4 +1,4 @@
-from path import load_data
+from path import load_data, DATA_DIR
 from dicionario_dados import dic
 from corr import pagina
 from analise_grupos import grupos
@@ -18,7 +18,7 @@ st.set_page_config(layout="wide")
 
 def home():
 
-    folder_path = "../data"
+    folder_path = str(DATA_DIR)
     dataset_names = {
         "Dataset Original": "dataset.parquet",
         "Dataset Renomeado": "dataset_renomeado.parquet",
@@ -100,7 +100,16 @@ def home():
 
         categorical_columns = dados.select_dtypes(include=['object']).columns
         numeric_columns = dados.select_dtypes(include=['number']).columns
+        # O dataset original tem as colunas em inglês ("age"); os renomeados, em português ("idade").
+        coluna_idade = next((c for c in ('idade', 'age') if c in dados.columns), None)
 
+        if coluna_idade is None or categorical_columns.empty:
+            st.write("Este gráfico precisa de uma coluna de idade e de variáveis categóricas, que este dataset não tem.")
+        else:
+            grafico_bolha(dados, categorical_columns, numeric_columns, coluna_idade)
+
+
+def grafico_bolha(dados, categorical_columns, numeric_columns, coluna_idade):
         categorical_column = st.selectbox('Selecione a Coluna Categórica:', categorical_columns)
 
         numeric_column = st.selectbox('Selecione a Coluna Numérica:', numeric_columns)
@@ -108,10 +117,11 @@ def home():
         age_bins = [0, 30, 40, 50, 60, 70, 80, float('inf')]
         age_labels = ['0-29', '30-39', '40-49', '50-59', '60-69', '70-79', '80+']
 
-        dados['faixa_etaria'] = pd.cut(dados['idade'], bins=age_bins, labels=age_labels)
+        dados['faixa_etaria'] = pd.cut(dados[coluna_idade], bins=age_bins, labels=age_labels)
 
-        df_grouped = dados.groupby([categorical_column, 'faixa_etaria']).mean().reset_index()
-        df_grouped['contagem'] = dados.groupby([categorical_column, 'faixa_etaria']).count().reset_index()['morte_hospital']
+        agrupado = dados.groupby([categorical_column, 'faixa_etaria'], observed=True)
+        df_grouped = agrupado[numeric_column].mean().reset_index()
+        df_grouped['contagem'] = agrupado.size().values
 
         fig = px.scatter(df_grouped, x="faixa_etaria", y=numeric_column, size="contagem", color=categorical_column,
                         hover_name=categorical_column, log_x=False, size_max=60)

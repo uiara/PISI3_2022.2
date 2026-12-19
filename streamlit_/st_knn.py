@@ -1,3 +1,4 @@
+from path import data_path
 import streamlit as st
 import pandas as pd
 import seaborn as sns
@@ -8,7 +9,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 def load_data():
-    return pd.read_parquet('../data/renomeado_mediana_smoteenn.parquet', engine='pyarrow')
+    return pd.read_parquet(data_path("renomeado_mediana_smoteenn.parquet"), engine='pyarrow')
 
 
 def knn():
@@ -34,8 +35,7 @@ def knn():
 
     knn_classifier = KNeighborsClassifier(n_neighbors=k_value)  
     knn_classifier.fit(X_train, y_train)
-    X_test_scaled = knn_classifier._validate_data(X_test, reset=False)
-    y_pred = knn_classifier.predict(X_test_scaled)
+    y_pred = knn_classifier.predict(X_test)
 
     accuracy = accuracy_score(y_test, y_pred)
 
