@@ -1,3 +1,4 @@
+from path import data_path
 import pandas as pd
 import streamlit as st
 import seaborn as sns
@@ -7,7 +8,7 @@ from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.metrics import classification_report,  confusion_matrix
 
 def gradient():
-    data = pd.read_parquet("../data/renomeado_mediana_smoteenn.parquet")
+    data = pd.read_parquet(data_path("renomeado_mediana_smoteenn.parquet"))
     
     X = data.drop("morte_hospital", axis=1)
     y = data["morte_hospital"]

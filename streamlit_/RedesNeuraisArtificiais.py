@@ -1,3 +1,4 @@
+from path import data_path
 # Importe as bibliotecas necessárias
 import numpy as np
 import pandas as pd
@@ -11,7 +12,7 @@ from sklearn.metrics import classification_report,  confusion_matrix
 # Carregar o conjunto de dados
 def load_data():
 
-    data = pd.read_parquet("C:/Users/leogo/OneDrive/Área de Trabalho/PISI3_2022.2-main/data/renomeado_mediana_smoteenn.parquet")
+    data = pd.read_parquet(data_path("renomeado_mediana_smoteenn.parquet"))
    
     return data
 

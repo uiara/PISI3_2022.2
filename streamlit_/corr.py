@@ -86,7 +86,7 @@ def pagina():
     st.header("Antes de Ser Internado")
     st.info("Este conjunto contém as colunas que representam os dados do paciente antes de sua admissão no hospital.")
 
-    correlation_matrix = df[colunas_anterior_internamento].corr()
+    correlation_matrix = df[colunas_anterior_internamento].corr(numeric_only=True)
     fig = go.Figure(data=go.Heatmap(
         z=correlation_matrix.values,
         x=correlation_matrix.columns,
@@ -104,7 +104,7 @@ def pagina():
     st.header("Durante o Internamento")
     st.text("Nesse conjunto, estão as colunas que representam os dados coletados durante o período de internação do paciente.")
 
-    correlation_matrix = df[colunas_durante_internamento].corr()
+    correlation_matrix = df[colunas_durante_internamento].corr(numeric_only=True)
     fig = go.Figure(data=go.Heatmap(
         z=correlation_matrix.values,
         x=correlation_matrix.columns,
@@ -121,7 +121,7 @@ def pagina():
     st.header("Primeira Hora de Internamento")
     st.text("Aqui estão as colunas que contêm os dados específicos coletados durante a primeira hora do paciente internado.")
 
-    correlation_matrix = df[colunas_primeira_hora].corr()
+    correlation_matrix = df[colunas_primeira_hora].corr(numeric_only=True)
     fig = go.Figure(data=go.Heatmap(
         z=correlation_matrix.values,
         x=correlation_matrix.columns,
@@ -138,7 +138,7 @@ def pagina():
     st.header("Primeiras Vinte e Quatro Horas de Internamento")
     st.text("Este conjunto de colunas engloba os dados coletados durante as primeiras vinte e quatro horas de internação do paciente.")
 
-    correlation_matrix = df[colunas_primeiras_vinte_quatro].corr()
+    correlation_matrix = df[colunas_primeiras_vinte_quatro].corr(numeric_only=True)
     fig = go.Figure(data=go.Heatmap(
         z=correlation_matrix.values,
         x=correlation_matrix.columns,

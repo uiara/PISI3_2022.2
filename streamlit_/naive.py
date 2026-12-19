@@ -1,3 +1,4 @@
+from path import data_path
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -8,7 +9,7 @@ from sklearn.metrics import classification_report, precision_score, recall_score
 
 def nav():
     st.title('Classificação com Naive Bayes e Random Forest')
-    data = pd.read_parquet("../data/renomeado_mediana_smoteenn.parquet")
+    data = pd.read_parquet(data_path("renomeado_mediana_smoteenn.parquet"))
 
     X = data.drop("morte_hospital", axis=1)
     y = data["morte_hospital"]

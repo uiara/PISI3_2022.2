@@ -1,3 +1,4 @@
+from path import data_path
 import streamlit as st
 import pandas as pd
 import seaborn as sns
@@ -6,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.svm import SVC
 from sklearn.metrics import classification_report,  confusion_matrix
 
-data = pd.read_parquet("../data/renomeado_mediana_smoteenn.parquet")
+data = pd.read_parquet(data_path("renomeado_mediana_smoteenn.parquet"))
    
 X = data.drop("morte_hospital", axis=1)
 y = data["morte_hospital"]

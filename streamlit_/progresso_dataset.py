@@ -1,3 +1,4 @@
+from path import data_path
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
@@ -6,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 
 def progresso():
-    data = pd.read_parquet('../data/renomeado_mediana_smoteenn.parquet')
+    data = pd.read_parquet(data_path("renomeado_mediana_smoteenn.parquet"))
 
     X = data.drop(columns=['morte_hospital'])
     y = data['morte_hospital'] 

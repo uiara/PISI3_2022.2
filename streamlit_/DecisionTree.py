@@ -1,3 +1,4 @@
+from path import data_path
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -10,7 +11,7 @@ from imblearn.combine import SMOTEENN
 
 def load_data():
 
-    data = pd.read_parquet("../data/decisionTree_dataset.parquet")
+    data = pd.read_parquet(data_path("decisionTree_dataset.parquet"))
     data = data[['ventilado_apache','d1_frequencia_cardiaca_maxima',
          'd1_frequencia_cardiaca_minima', 'h1_frequencia_respiratoria_maxima','h1_frequencia_respiratoria_minima',
          'd1_spO2_maximo', 'd1_spO2_minimo','d1_temperatura_maxima','d1_temperatura_minima', 'morte_hospital']]
